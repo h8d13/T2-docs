@@ -1,6 +1,8 @@
 site_name: T2 Docs
 site_description: Sample MkDocs project
 copyright: t2-docs converted to mkdocs
+repo_url: https://github.com/rxrbln/t2sde
+repo_name: rxrbln/t2sde
 extra:
   generator: false
 theme:
