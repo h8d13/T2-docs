@@ -17,6 +17,7 @@ theme:
   features:
     - navigation.instant
     - navigation.top
+    - navigation.indexes
     - content.code.copy
 markdown_extensions:
   - admonition
@@ -29,9 +30,9 @@ nav:
   - Home: index.md
   - Sample: sample.md
   - Handbook:
-      - Overview: handbook/index.md
+      - handbook/index.md
       - Preface:
-          - Preface: handbook/t2.preface.md
+          - handbook/t2.preface.md
           - Foreword: handbook/t2.preface.intro.md
           - Audience: handbook/t2.preface.audience.md
           - How to Read this Book: handbook/t2.preface.howread.md
@@ -40,22 +41,22 @@ nav:
           - This Book is Free: handbook/t2.preface.free.md
           - Acknowledgments: handbook/t2.preface.acks.md
       - 1. Introduction:
-          - 1. Introduction: handbook/t2.intro.md
+          - handbook/t2.intro.md
           - Different as SDE: handbook/t2.intro.different.sde.md
           - Different as Distribution: handbook/t2.intro.different.distribution.md
           - Community: handbook/t2.intro.community.md
       - 2. Basic Concepts:
-          - 2. Basic Concepts: handbook/t2.basics.md
+          - handbook/t2.basics.md
           - T2 Architecture: handbook/t2.basics.architecture.md
           - Stable branches versus trunk: handbook/t2.basics.stable.versus.trunk.md
       - 3. Hardware and Kernel Support:
-          - 3. Hardware and Kernel Support: handbook/t2.support.md
+          - handbook/t2.support.md
           - Linux: handbook/t2.support.linux.md
           - uClinux: handbook/t2.support.uclinux.md
           - Minix: handbook/t2.support.minix.md
           - Other Operating Systems: handbook/t2.support.others.md
       - 4. Building T2:
-          - 4. Building T2: handbook/t2.build.md
+          - handbook/t2.build.md
           - Downloading the T2 Source Code: handbook/t2.build.download.md
           - Using the Scripts: handbook/t2.build.scripts.md
           - Updating the T2 Source Tree: handbook/t2.build.updating.md
@@ -66,7 +67,7 @@ nav:
           - Troubleshooting: handbook/t2.build.troubleshooting.md
           - Tips: handbook/t2.build.tips.md
       - 5. Inside T2:
-          - 5. Inside T2: handbook/t2.inside.md
+          - handbook/t2.inside.md
           - A Package: handbook/t2.package.md
           - Description File (.desc): handbook/t2.package.desc.md
           - Configuration File (.conf): handbook/t2.package.conf.md
@@ -92,12 +93,12 @@ nav:
           - How to Skip Part of a Script While Testing: handbook/t2.bash.skip.md
           - Convenient Variables: handbook/t2.bash.variables.md
       - 6. T2 Target Development:
-          - 6. T2 Target Development: handbook/t2.target.md
+          - handbook/t2.target.md
           - A New Target From Scratch: handbook/t2.target.from-scratch.md
           - Per Package Modifications: handbook/t2.target.modifications.md
           - Root Filesystem Overlay: handbook/t2.target.overlay.md
       - 7. Installation:
-          - 7. Installation: handbook/t2.install.md
+          - handbook/t2.install.md
           - Optical Media (CD-ROM, DVD): handbook/t2.install.optical.md
           - Network: handbook/t2.install.network.md
           - Floppy: handbook/t2.install.floppy.md
@@ -107,7 +108,7 @@ nav:
           - Exceptional Installation Methods (for Expert Use): handbook/t2.install.exceptional.md
           - Package management: handbook/t2.package.management.md
       - 8. Configuration:
-          - 8. Configuration: handbook/t2.config.md
+          - handbook/t2.config.md
           - Boot Loader: handbook/t2.config.boot.md
           - LILO: handbook/t2.config.boot.lilo.md
           - GRUB: handbook/t2.config.boot.grub.md
@@ -124,11 +125,11 @@ nav:
           - NFS (Network File System): handbook/t2.config.nfs.md
           - CFEngine - a Configuration Engine: handbook/t2.cfengine.md
       - A. Partitioning Examples:
-          - A. Partitioning Examples: handbook/t2.partition.md
+          - handbook/t2.partition.md
           - DOS Type Partition Table: handbook/t2.partition.dos.md
           - Apple Partition Map: handbook/t2.partition.apple.md
       - B. Serial Console:
-          - B. Serial Console: handbook/t2.serial.console.md
+          - handbook/t2.serial.console.md
           - Inittab: handbook/t2.serial.console.inittab.md
           - Lilo: handbook/t2.serial.lilo.md
           - Grub: handbook/t2.serial.grub.md

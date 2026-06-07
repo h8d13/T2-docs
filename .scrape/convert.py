@@ -98,7 +98,9 @@ def build_nav() -> str:
     direct sect1 children are leaf pages (deeper levels are same-page anchors)."""
     soup = BeautifulSoup((RAW / "index.html").read_text(), "lxml")
     top = soup.find("div", class_="toc").find("dl", recursive=False)
-    lines = ["  - Handbook:", "      - Overview: handbook/index.md"]
+    # bare entries (no "Title:") are section index pages via Material navigation.indexes:
+    # the section header itself links to them, so a chapter is not repeated as its own child
+    lines = ["  - Handbook:", "      - handbook/index.md"]
     seen = {"index.html"}
     for dt in top.find_all("dt", recursive=False):
         a = dt.find("a", href=True)
@@ -123,7 +125,7 @@ def build_nav() -> str:
             lines.append(f"      - {title}:")
             if parent not in seen:
                 seen.add(parent)
-                lines.append(f"          - {title}: {slug(parent)}")
+                lines.append(f"          - {slug(parent)}")  # section index page
             lines += [f"          - {t}: {p}" for t, p in kids]
         else:
             seen.add(parent)
