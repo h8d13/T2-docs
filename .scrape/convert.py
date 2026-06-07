@@ -31,10 +31,14 @@ OUT = ROOT / "docs" / "handbook"
 IMG = OUT / "images"
 
 # DocBook page = navheader + content + navfooter (+ stray svnbook template footer).
+# The in-page toc / list-of-* blocks duplicate the MkDocs nav, so drop them too.
 CHROME = [
     ("div", {"class": "navheader"}),
     ("div", {"class": "navfooter"}),
     ("div", {"id": "svn-footer"}),
+    ("div", {"class": "toc"}),
+    ("div", {"class": "list-of-figures"}),
+    ("div", {"class": "list-of-tables"}),
 ]
 
 
@@ -76,10 +80,16 @@ def html_to_md(html: str) -> str:
     for name, attrs in CHROME:
         for el in soup.find_all(name, attrs=attrs):
             el.decompose()
+    # the page title is an h2.title (no h1), so Material injects the nav title as
+    # a second heading; promote it to h1 so the page has a single title
+    page_title = soup.find(class_="title")
+    if page_title and page_title.name in ("h1", "h2", "h3", "h4"):
+        page_title.name = "h1"
     for a in soup.find_all("a", href=True):
         if re.match(r"^[\w.-]+\.html(#.*)?$", a["href"]):
             a["href"] = re.sub(r"\.html(#|$)", r".md\1", a["href"])
     md = markdownify(str(soup.body or soup), heading_style="ATX", bullets="-")
+    md = md.replace("\xa0", " ")  # DocBook uses nbsp in "Chapter 1." style labels
     return re.sub(r"\n{3,}", "\n\n", md).strip() + "\n"
 
 
